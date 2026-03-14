@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+
+{% block title %}About OsteoAI{% endblock %}
+
+{% block extra_css %}
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap');
+
+    body {
+        font-family: 'Inter', sans-serif !important;
+        background: linear-gradient(135deg, #0B1120, #0F172A) !important;
+        color: #CBD5E1 !important;
+        min-height: 100vh;
+    }
+
+    body::before {
+        content: '';
+        position: fixed;
+        top: -10%;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80vw;
+        height: 50vh;
+        background: radial-gradient(circle, rgba(34, 211, 238, 0.05) 0%, transparent 70%);
+        z-index: -1;
+        pointer-events: none;
+    }
+
+    nav {
+        background: rgba(15, 23, 42, 0.8) !important;
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    nav a.text-purple-600 {
+        color: #fff !important;
+    }
+
+    nav a.text-gray-700 {
+        color: #CBD5E1 !important;
+        position: relative;
+    }
+
+    nav a.text-gray-700:hover {
+        color: #22D3EE !important;
+    }
+
+    nav a.text-gray-700::after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -4px;
+        left: 0;
+        background: #22D3EE;
+        transition: width 0.3s ease;
+        box-shadow: 0 0 8px #22D3EE;
+    }
+
+    nav a.text-gray-700:hover::after {
+        width: 100%;
+    }
+
+    nav span.text-gray-500 {
+        color: #3B82F6 !important;
+    }
+
+    footer {
+        background: rgba(11, 17, 32, 0.9) !important;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        color: #64748B !important;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+        font-family: 'Poppins', sans-serif !important;
+        color: #fff !important;
+    }
+
+    .title-gradient {
+        background: linear-gradient(to right, #3B82F6, #8B5CF6) !important;
+        background-clip: text !important;
+        -webkit-background-clip: text !important;
+        -webkit-text-fill-color: transparent !important;
+        letter-spacing: 0.05em;
+    }
+
+    .glass-card {
+        background: rgba(255, 255, 255, 0.05) !important;
+        backdrop-filter: blur(12px) !important;
+        -webkit-backdrop-filter: blur(12px) !important;
+        border: 1px solid rgba(255, 255, 255, 0.08) !important;
+        border-radius: 16px !important;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2) !important;
+        transition: all 0.3s ease !important;
+    }
+
+    .section-title {
+        position: relative;
+        padding-left: 1rem;
+    }
+
+    .section-title::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 10%;
+        height: 80%;
+        width: 4px;
+        background: #8B5CF6;
+        border-radius: 4px;
+        box-shadow: 0 0 8px #8B5CF6;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .animate-fade-in {
+        animation: fadeIn 0.6s ease-out forwards;
+    }
+
+    .animation-delay-100 {
+        animation-delay: 0.1s;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- Header Section -->
+<div class="text-center mb-12 animate-fade-in">
+    <h2 class="text-4xl font-bold mb-3 title-gradient">About OsteoAI</h2>
+    <p class="text-lg max-w-2xl mx-auto">
+        Intelligent Medical Diagnostics via Deep Learning
+    </p>
+</div>
+
+<!-- Main Content -->
+<div class="max-w-4xl mx-auto animate-fade-in animation-delay-100 flex flex-col space-y-8">
+    
+    <div class="glass-card p-8">
+        <h3 class="text-2xl font-bold mb-4 section-title">🚀 Project Overview</h3>
+        <p class="mb-4 leading-relaxed text-slate-300">
+            <strong>OsteoAI</strong> is an intelligent medical application designed to aid healthcare professionals in diagnosing and assessing bone density conditions from X-ray images. Utilizing state-of-the-art Deep Transfer Learning via the <strong>MobileNetV2</strong> architecture, the application accurately classifies conditions into Normal, Osteopenia, or Osteoporosis.
+        </p>
+        <p class="leading-relaxed text-slate-300">
+            Beyond basic predictions, OsteoAI acts as an <strong>Explainable AI (XAI)</strong> tool, employing Grad-CAM heatmaps to visually isolate and highlight the precise bone regions influencing its diagnostic decisions. This ensures medical transparency and builds trust in AI-assisted diagnoses. The application also provides an integrated dashboard for visualizing training metrics and automatically generates printable, personalized medical reports based on multi-parameter patient data.
+        </p>
+    </div>
+
+    <div class="glass-card p-8">
+        <h3 class="text-2xl font-bold mb-4 section-title">🧠 AI Architecture & Training</h3>
+        <ul class="list-disc list-inside space-y-2 text-slate-300 mb-6 font-medium">
+            <li><strong>Base Model:</strong> MobileNetV2 pre-trained on ImageNet</li>
+            <li><strong>Dataset:</strong> 1,947 balanced X-Ray images (70% Train, 15% Val, 15% Test)</li>
+            <li><strong>Accuracy:</strong> ~70% verified test accuracy</li>
+            <li><strong>Explainability:</strong> Grad-CAM Heatmap Visualizations</li>
+        </ul>
+        <p class="text-sm italic text-slate-400">
+            "We froze the base image-recognition layers while adding our own customized dense classification layers to output probabilities, preventing overfitting through dynamic early stopping."
+        </p>
+    </div>
+
+</div>
+
+{% endblock %}

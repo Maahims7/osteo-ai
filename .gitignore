@@ -1,0 +1,25 @@
+# Python 
+.venv/ 
+venv/ 
+__pycache__/ 
+*.pyc 
+
+# Node 
+node_modules/ 
+dist/ 
+build/ 
+
+# Environment 
+.env 
+
+# OsteoAI specific
+dataset/
+Dataset/
+models/
+static/uploads/
+static/heatmaps/
+*.npy
+*.png
+*.jpg
+*.jpeg
+*.mp4
